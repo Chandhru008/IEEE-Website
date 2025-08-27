@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <title>IEEE-SIESGST</title>
+  </head>
+  <body>
+    <div class="bg-elements">
+      <div class="grid"></div>
+      <div class="stars"></div>
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+      <div class="shape shape3"></div>
+      <div class="shape shape4"></div>
+      <div id="starfield-container"></div>
+    </div>
+
+    <!-- HOME PAGE HERO SECTION (front page, stays at top) -->
+    <div class="hero-container" id="home">
+      <div class="retro-text">IEEE-SIESGST</div>
+      <div class="hero-tagline">Excellence through innovation</div>
+      <nav class="navbar">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+          <li class="nav-item">
+            <a href="#aboutus" class="nav-link">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a href="#events" class="nav-link">Events</a>
+          </li>
+          <li class="nav-item">
+            <a href="#gallery" class="nav-link">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+        </ul>
+      </nav>
+      <a href="index.html" class="enter-button">OUR TEAM</a>
+      <!-- Down Arrow for scroll hint -->
+      <a href="#aboutus" class="down-arrow">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path
+            d="M12 20L24 32L36 20"
+            stroke="#00c3ff"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Parallax Sections: stacked vertically after home page -->
+    <section id="aboutus" class="parallax-section">
+      <h2 class="section-title" style="color: #ff00a6">About Us</h2>
+      <p class="section-text">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+        veniam.
+      </p>
+    </section>
+    <section id="events" class="parallax-section">
+      <h2 class="section-title" style="color: #00c3ff">Events</h2>
+      <p class="section-text">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque eget
+        urna a arcu lacinia sagittis. Curabitur a erat euismod, dictum quam nec,
+        cursus velit.
+      </p>
+    </section>
+    <section id="gallery" class="parallax-section">
+      <h2 class="section-title" style="color: #ff00a6">Gallery</h2>
+      <p class="section-text">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus
+        urna sed urna ultricies ac tempor dui sagittis.
+      </p>
+    </section>
+    <section id="contact" class="parallax-section">
+      <h2 class="section-title" style="color: #00c3ff">Contact</h2>
+      <p class="section-text">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec
+        odio. Praesent libero. Sed cursus ante dapibus diam.
+      </p>
+    </section>
+    <script src="script.js"></script>
+    <script>
+      // Smooth scroll for navbar links
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              window.scrollTo({
+                top: target.offsetTop - -200,
+                behavior: "smooth",
+              });
+            }
+          }
+        });
+      });
+
+      // Parallax effect for background elements
+      // window.addEventListener("scroll", function () {
+      //   const scrollY = window.scrollY;
+      // document.querySelector(".grid").style.transform =
+      //   `perspective(500px) rotateX(60deg) translateY(${scrollY * 0.3}px)`;
+      // document.querySelector(".stars").style.transform =
+      //   `translateY(${scrollY * 0.5}px)`;
+      // document.querySelector(".shape1").style.transform =
+      //   `translateY(${scrollY * 0.2}px)`;
+      // document.querySelector(".shape2").style.transform =
+      //   `translateY(${scrollY * 0.4}px)`;
+      // document.querySelector(".shape3").style.transform =
+      //   `translateY(${scrollY * 0.1}px)`;
+      // document.querySelector(".shape4").style.transform =
+      //   `translateY(${scrollY * 0.3}px)`;
+    </script>
+  </body>
+</html>
